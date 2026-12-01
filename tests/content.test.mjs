@@ -103,6 +103,8 @@ test('times with offsets are published as UTC', () => fixture(async (root, edit)
   await edit(ANN, t => t.replace('published_at: "2026-11-25T12:00:00Z"', 'published_at: "2026-11-25T13:00:00+01:00"'));
   const {manifest} = await generate(root);
   assert.equal(manifest.articles.find(a => a.id === 'ann-1').published_at, '2026-11-25T12:00:00.000Z');
+  // Times already in UTC form are left exactly as written, so unchanged content keeps its revision.
+  assert.equal(manifest.articles.find(a => a.id === 'tip-1').published_at, '2026-11-29T12:00:00Z');
 }));
 
 test('reject an empty publication', () => assert.rejects(generate(repository, new Date('2000-01-01T00:00:00Z')), /empty revision/));

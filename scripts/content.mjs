@@ -21,7 +21,7 @@ function normaliseTimes(item, file) {
   for (const key of ['published_at', 'expires_at', 'updated_at']) {
     if (item[key] === undefined) continue;
     if (Number.isNaN(Date.parse(item[key]))) fail(file, key + ' is not a valid time');
-    if (!/^d{4}-dd-ddTdd:dd:dd(.d{1,9})?Z$/.test(item[key])) item[key] = new Date(item[key]).toISOString();
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,9})?Z$/.test(item[key])) item[key] = new Date(item[key]).toISOString();
   }
 }
 export function safePath(value) {
