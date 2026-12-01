@@ -9,6 +9,8 @@ import {imageInfo} from '../scripts/images.mjs';
 
 const repository = process.cwd();
 const ANN = 'content/news/announcements/ann-1.md';
+// No other article links to this one, so tests can withdraw it.
+const EQUIP = 'content/news/equipment-news/equip-1.md';
 const CHARTS = 'content/knowledgebase/measurement-guides/reading-charts.md';
 const DIAGRAM = 'assets/diagrams/measurement-axes.png';
 
@@ -42,7 +44,9 @@ test('heading anchors match the application', () => assert.equal(headingSlug('Re
 
 test('published migration and chart guide are complete', async () => {
   const {manifest, payload} = await generate(repository);
-  assert.equal(manifest.articles.length, 11);
+  for (const id of ['release-1.0.0', 'tip-1', 'equip-1', 'ann-1', 'intro-1', 'inst-paraorb', 'tech-baseline', 'eq-emf', 'enc-residual', 'spir-texts', 'reading-measurement-charts']) {
+    assert.ok(manifest.articles.some(a => a.id === id), id);
+  }
   assert.equal(manifest.collections.length, 2);
   assert.ok(manifest.sections.some(s => s.id === 'reading-charts' && s.parent === 'measurement-guides'));
   assert.ok(manifest.files.some(f => f.path.endsWith('/' + DIAGRAM)));
@@ -77,16 +81,16 @@ test('checksums do not depend on the line endings of a checkout', () => fixture(
 }));
 
 test('draft content is excluded', () => fixture(async (root, edit) => {
-  await edit(ANN, t => t.replace('status: published', 'status: draft'));
+  await edit(EQUIP, t => t.replace('status: published', 'status: draft'));
   const {manifest} = await generate(root);
-  assert.equal(manifest.articles.length, 10);
-  assert.ok(!manifest.articles.some(a => a.id === 'ann-1'));
+  assert.equal(manifest.articles.length, (await generate(repository)).manifest.articles.length - 1);
+  assert.ok(!manifest.articles.some(a => a.id === 'equip-1'));
 }));
 
 test('assets of unpublished articles are not deployed', () => fixture(async (root, edit) => {
   await edit(CHARTS, t => t.replace('status: published', 'status: draft'));
   const {manifest} = await generate(root);
-  assert.ok(!manifest.files.some(f => f.path.endsWith('.png')));
+  assert.ok(!manifest.files.some(f => f.path.endsWith('/' + DIAGRAM)));
 }));
 
 test('scheduled and expired articles are withheld until due', () => fixture(async (root, edit) => {
@@ -179,9 +183,9 @@ test('reject unknown icons', () => fixture(async (root, edit) => {
   await assert.rejects(generate(root), /unknown icon/);
 }));
 test('reject archived targets and hide archived articles', () => fixture(async (root, edit) => {
-  await edit(ANN, t => t.replace('status: published', 'status: archived'));
-  assert.ok(!(await generate(root)).manifest.articles.some(a => a.id === 'ann-1'));
-  await edit(CHARTS, append('[x](article:ann-1)'));
+  await edit(EQUIP, t => t.replace('status: published', 'status: archived'));
+  assert.ok(!(await generate(root)).manifest.articles.some(a => a.id === 'equip-1'));
+  await edit(CHARTS, append('[x](article:equip-1)'));
   await assert.rejects(generate(root), /links to archived article/);
 }));
 
