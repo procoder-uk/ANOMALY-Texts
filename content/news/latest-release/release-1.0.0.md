@@ -5,12 +5,12 @@ summary: "Platform restructure with ParaORB, global settings and calibration eng
 collection: news
 section: latest-release
 status: published
-revision: 3
+revision: 4
 published_at: "2026-11-30T12:00:00Z"
 source: "ANØMALY Core Team"
 pinned: true
 featured: true
-updated_at: "2026-12-01T17:23:06Z"
+updated_at: "2026-12-01T20:56:00Z"
 ---
 
 # ANØMALY v1.0.0 Release
@@ -19,7 +19,7 @@ ANØMALY v1.0.0 introduces a platform designed for multiple instruments, with un
 
 ## Release notes
 
-Version 1.0.0, build 37 — 30 November 2026.
+Version 1.0 (version code 1) — 30 November 2026.
 
 ### New features
 
@@ -31,7 +31,7 @@ Version 1.0.0, build 37 — 30 November 2026.
 
 - Enhanced magnetic field anomaly detection sensitivity
 - Optimised local storage directory structuring for multi-tool investigations
-- Refined dark charcoal carbon-fibre UI styling and typography
+- Refined dark charcoal UI styling and typography
 
 ### Bug fixes
 
