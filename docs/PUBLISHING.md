@@ -43,3 +43,21 @@ No tokens belong in this repository. Deployment uses the workflow's narrowly sco
 
 - Hourly scheduling is not exact-time delivery; the application also applies publication and expiry times to saved content.
 - Devices refresh when the application is used and, if "Auto-refresh online" is on, about every six hours in the background, subject to Android's scheduling.
+
+## Troubleshooting
+
+| Symptom | Likely cause and action |
+|---|---|
+| `missing YAML front matter` | The file must start with `---`, the fields, then another `---`. |
+| `data must NOT have additional properties` | A misspelt field. Compare with [AUTHORING.md](AUTHORING.md). |
+| `data/published_at must match format "date-time"` | Quote the time and include the zone, such as `"2026-12-01T09:00:00Z"`. |
+| `unknown section` / `missing parent` | The `section`, `parent` or `collection` value does not match a declared identifier. |
+| `duplicate id` | Two articles or sections share an identifier. Give the newer one its own. |
+| `missing article` / `links to draft article` | Fix the identifier, or publish the target first. |
+| `missing heading anchor` | The anchor is the heading in lower case, punctuation removed, spaces as hyphens. |
+| `missing asset` / `not a supported image` | Check the path under `assets/`, letter case, and that the extension matches the file. |
+| `unknown block marker`, `needs …` | See Extended blocks in the authoring guide. |
+| `no published articles; refusing to publish an empty revision` | Every article is draft, scheduled or expired. |
+| The workflow succeeded but the site is unchanged | Pages can take a few minutes. Compare `source_commit` in the production manifest with your commit. |
+| A device still shows old content | Tap **Refresh**. "Saved content is newer than the server copy" means the device holds a later build; the next publication resolves it. "Update rejected" means a downloaded file failed verification: rerun the workflow. |
+| The workflow failed | Open **Actions**, read the first failing step, and run the same command locally. Nothing is deployed until every step passes. |

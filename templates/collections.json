@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "replace-with-collection-id",
+      "title": "Replace with the collection title",
+      "description": "Optional sentence shown under the title.",
+      "layout": "cards",
+      "icon": "book",
+      "order": 100,
+      "enabled": true
+    }
+  ]
+}
