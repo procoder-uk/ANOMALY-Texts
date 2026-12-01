@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "replace-with-section-id",
+      "collection": "knowledgebase",
+      "title": "Replace with the section title",
+      "description": "Optional sentence shown on section cards.",
+      "layout": "cards",
+      "order": 100
+    }
+  ]
+}
