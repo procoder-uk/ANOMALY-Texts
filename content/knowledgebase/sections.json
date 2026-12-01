@@ -6,6 +6,8 @@
       "title": "Getting Started",
       "collection": "knowledgebase",
       "layout": "cards"
-    }
+    },
+    {"id":"measurement-guides","title":"Measurement Guides","collection":"knowledgebase","layout":"cards","order":20},
+    {"id":"reading-charts","parent":"measurement-guides","title":"Reading Charts","collection":"knowledgebase","layout":"list","order":21}
   ]
 }
