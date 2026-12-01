@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "news",
+      "title": "News & Updates",
+      "layout": "timeline",
+      "order": 10,
+      "enabled": true
+    },
+    {
+      "id": "knowledgebase",
+      "title": "Knowledge Base",
+      "layout": "cards",
+      "order": 20,
+      "enabled": true
+    }
+  ]
+}

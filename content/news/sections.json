@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "announcements",
+      "title": "Announcements",
+      "collection": "news",
+      "layout": "cards"
+    }
+  ]
+}

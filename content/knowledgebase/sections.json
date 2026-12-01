@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "collection": "knowledgebase",
+      "layout": "cards"
+    }
+  ]
+}

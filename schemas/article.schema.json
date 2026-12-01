@@ -1,0 +1,134 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "collection",
+    "section",
+    "status",
+    "revision",
+    "published_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "layout": {
+      "enum": [
+        "list",
+        "compact",
+        "cards",
+        "grid",
+        "timeline",
+        "accordion",
+        "featured",
+        "faq"
+      ]
+    },
+    "icon": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "min_app_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_app_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "collection": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$"
+    },
+    "section": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "pinned": {
+      "type": "boolean"
+    },
+    "priority": {
+      "enum": [
+        "normal",
+        "information",
+        "important",
+        "warning",
+        "critical"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$"
+      }
+    },
+    "thumbnail": {
+      "type": "string"
+    },
+    "banner": {
+      "type": "string"
+    },
+    "reading_time": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
