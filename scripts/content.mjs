@@ -9,6 +9,8 @@ import formats from 'ajv-formats';
 import MarkdownIt from 'markdown-it';
 import footnotes from 'markdown-it-footnote';
 import {imageInfo} from './images.mjs';
+import {blockProblems, ICONS} from './markdown.mjs';
+import {articlePage} from './pages.mjs';
 
 // These limits mirror the checks made by the application before it activates a revision.
 const LIMITS = {manifest: 1048576, article: 262144, asset: 8388608, revision: 67108864, entries: 2000, pixels: 40000000, markdownDepth: 24};
@@ -86,6 +88,7 @@ function inspect(markdown, body, file) {
     }
   };
   visit(tokens, 0);
+  for (const problem of blockProblems(tokens)) fail(file, problem);
   return {links, anchors};
 }
 export async function generate(root, now = new Date()) {
@@ -184,7 +187,10 @@ export async function generate(root, now = new Date()) {
     }
     for (const key of ['banner', 'thumbnail']) if (article[key]) await asset(article[key], article.file, ships);
   }
-  for (const item of [...collections, ...sections]) for (const key of ['banner', 'custom_icon']) if (item[key]) await asset(item[key], item.id, true);
+  for (const item of [...collections, ...sections]) {
+    if (item.icon && !ICONS.includes(item.icon)) fail(item.id, 'unknown icon ' + item.icon);
+    for (const key of ['banner', 'custom_icon']) if (item[key]) await asset(item[key], item.id, true);
+  }
 
   const payload = new Map([...assets].sort(([a], [b]) => a < b ? -1 : 1));
   for (const a of shipped) payload.set('articles/' + a.id + '.md', Buffer.from(a.body));
@@ -199,12 +205,16 @@ export async function generate(root, now = new Date()) {
   const manifest = {schema_version: 1, revision, source_commit: commit, generated_at: now.toISOString(), collections, sections, articles: metadata.map(a => ({...a, path: prefix + a.path})), files: entries};
   validate('manifest', manifest, 'manifest');
   if (Buffer.byteLength(serialise(manifest)) > LIMITS.manifest) fail('manifest', 'manifest exceeds 1 MiB');
-  return {manifest, payload, prefix, warnings};
+  // Share pages live at stable addresses outside the revision and are not part of the application payload.
+  const pages = new Map(shipped.map(a => ['articles/' + a.id + '/index.html', Buffer.from(articlePage(markdown, a, prefix))]));
+  return {manifest, payload, prefix, warnings, pages};
 }
 const serialise = manifest => JSON.stringify(manifest, null, 2) + '\n';
 /** Writes the manifest and its revision files beneath [out]. */
-export async function write(result, out) {
-  for (const [p, bytes] of result.payload) {const dest = path.join(out, result.prefix, p); await fs.mkdir(path.dirname(dest), {recursive: true}); await fs.writeFile(dest, bytes);}
+export async function write(result, out, {pages = false} = {}) {
+  const put = async (dest, bytes) => {await fs.mkdir(path.dirname(dest), {recursive: true}); await fs.writeFile(dest, bytes);};
+  for (const [p, bytes] of result.payload) await put(path.join(out, result.prefix, p), bytes);
+  if (pages) for (const [p, bytes] of result.pages) await put(path.join(out, p), bytes);
   await fs.mkdir(out, {recursive: true});
   await fs.writeFile(path.join(out, 'manifest.json'), serialise(result.manifest));
 }
@@ -212,7 +222,7 @@ export async function publish(root) {
   const result = await generate(root);
   const out = path.join(root, 'dist');
   await fs.rm(out, {recursive: true, force: true});
-  await write(result, out);
+  await write(result, out, {pages: true});
   return result;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

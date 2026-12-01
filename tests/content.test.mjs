@@ -160,3 +160,79 @@ test('build writes exactly the manifest and its files', () => fixture(async root
   for (const entry of manifest.files) assert.equal((await fs.stat(path.join(root, 'dist', entry.path))).size, entry.size);
   assert.equal(JSON.parse(await fs.readFile(path.join(root, 'dist/manifest.json'), 'utf8')).revision, manifest.revision);
 }));
+
+// Extended Markdown blocks.
+const block = body => append(body);
+test('accept every extended block', () => fixture(async (root, edit) => {
+  await edit(ANN, block(['> [!DETAILS] More', '> Hidden.', '', '> [!STEPS]', '> 1. One', '> 2. Two', '', '> [!GALLERY] Pictures',
+    '> ![a](/' + DIAGRAM + ')', '> ![b](/' + DIAGRAM + ')', '', '> [!FEATURE] Card', '> Text.', '', '> [!VIDEO] Clip',
+    '> [Watch](https://example.org/v)', '', '`status:Planned` and `version:1.0.0`'].join('\n')));
+  await generate(root);
+}));
+test('reject unknown block markers', () => rejects(ANN, block('> [!NOTICE]\n> x'), /unknown block marker/));
+test('reject details without a title', () => rejects(ANN, block('> [!DETAILS]\n> x'), /DETAILS needs a title/));
+test('reject steps without a list', () => rejects(ANN, block('> [!STEPS]\n> x'), /STEPS needs a list/));
+test('reject a gallery of one image', () => rejects(ANN, block('> [!GALLERY]\n> ![a](/' + DIAGRAM + ')'), /at least two images/));
+test('reject a video without a secure link', () => rejects(ANN, block('> [!VIDEO]\n> nothing'), /exactly one https link/));
+test('reject unknown icons', () => fixture(async (root, edit) => {
+  await edit('content/news/sections.json', t => t.replace('"id": "announcements",', '"id": "announcements",\n      "icon": "unicorn",'));
+  await assert.rejects(generate(root), /unknown icon/);
+}));
+test('reject archived targets and hide archived articles', () => fixture(async (root, edit) => {
+  await edit(ANN, t => t.replace('status: published', 'status: archived'));
+  assert.ok(!(await generate(root)).manifest.articles.some(a => a.id === 'ann-1'));
+  await edit(CHARTS, append('[x](article:ann-1)'));
+  await assert.rejects(generate(root), /links to archived article/);
+}));
+
+test('share pages are static, escaped and limited to published articles', () => fixture(async (root, edit) => {
+  await edit(ANN, t => t.replace(/^title: .*$/m, 'title: "<script>alert(1)</script>"') + '\n<img src=x onerror=alert(1)>\n\n[bad](javascript:alert(1))\n');
+  await edit('content/news/investigation-tips/tip-1.md', t => t.replace('status: published', 'status: draft'));
+  await publish(root);
+  const page = await fs.readFile(path.join(root, 'dist/articles/ann-1/index.html'), 'utf8');
+  assert.ok(!/<script|onerror=|href="javascript/i.test(page.replace(/&lt;.*?&gt;/g, '')));
+  assert.ok(page.includes("default-src 'none'") && page.includes('anomaly://article/ann-1'));
+  await assert.rejects(fs.access(path.join(root, 'dist/articles/tip-1/index.html')));
+}));
+test('share pages point at revision images and sibling articles', async () => {
+  const {pages, prefix} = await generate(repository);
+  const page = pages.get('articles/reading-measurement-charts/index.html').toString();
+  assert.ok(page.includes(`src="../../${prefix}${DIAGRAM}"`));
+  assert.ok(page.includes('href="../eq-emf/"'));
+  assert.ok(!page.includes('[!WARNING]') && page.includes('<strong>Warning</strong>'));
+});
+
+test('ANØMALY Link is never described as working', async () => {
+  const {manifest, payload} = await generate(repository);
+  const text = [...payload].filter(([p]) => p.endsWith('.md')).map(([, b]) => b.toString()).join('\n') +
+    manifest.articles.map(a => a.title + ' ' + a.summary).join('\n');
+  assert.ok(!/mesh network|multi-device|operates over local secure transports|entirely offline/i.test(text));
+  for (const line of text.split('\n').filter(l => l.includes('ANØMALY Link'))) assert.match(line, /Planned/);
+});
+
+// Every fenced "markdown" example in the authoring guide must publish as written.
+test('authoring examples are valid', async () => {
+  const guide = (await fs.readFile(path.join(repository, 'docs/AUTHORING.md'), 'utf8')).replace(/\r\n/g, '\n');
+  const examples = [...guide.matchAll(/^(````?)markdown\n([\s\S]*?)^\1$/gm)].map(m => m[2]);
+  assert.ok(examples.length >= 10, 'found ' + examples.length + ' examples');
+  for (const [index, example] of examples.entries()) {
+    await fixture(async (root, edit) => {
+      await edit(ANN, append('## Reading the axes\n\n' + example));
+      await generate(root).catch(e => assert.fail(`example ${index + 1}: ${e.message}`));
+    });
+  }
+});
+test('templates publish once their placeholders are filled', () => fixture(async root => {
+  const read = async file => (await fs.readFile(path.join(repository, file), 'utf8')).replace(/\r\n/g, '\n');
+  const collections = JSON.parse(await read('content/collections.json'));
+  collections.collections.push(...JSON.parse(await read('templates/collections.json')).collections);
+  await fs.writeFile(path.join(root, 'content/collections.json'), JSON.stringify(collections));
+  await fs.mkdir(path.join(root, 'content/new'), {recursive: true});
+  const sections = (await read('templates/sections.json')).replace('"knowledgebase"', '"replace-with-collection-id"');
+  await fs.writeFile(path.join(root, 'content/new/sections.json'), sections);
+  const article = (await read('templates/article.md')).replace('status: draft', 'status: published')
+    .replace('collection: knowledgebase', 'collection: replace-with-collection-id')
+    .replace('section: getting-started', 'section: replace-with-section-id').replace('2027-01-01', '2026-01-01');
+  await fs.writeFile(path.join(root, 'content/new/article.md'), article);
+  assert.ok((await generate(root)).manifest.articles.some(a => a.id === 'replace-with-permanent-id'));
+}));
