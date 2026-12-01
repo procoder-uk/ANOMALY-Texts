@@ -4,7 +4,7 @@ title: "Environmental Baseline Measurements"
 summary: "How to establish reliable environmental noise floors before recording."
 collection: knowledgebase
 section: getting-started
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

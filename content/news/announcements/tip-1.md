@@ -4,7 +4,7 @@ title: "Baseline Calibration Best Practices"
 summary: "How to establish reliable environmental sensor noise floors before starting investigations."
 collection: news
 section: announcements
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

@@ -4,7 +4,7 @@ title: "ParaORB Instrument Guide"
 summary: "Multi-sensor reactive orb visualisation and anomaly tracking guide."
 collection: knowledgebase
 section: getting-started
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

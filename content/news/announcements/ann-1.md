@@ -4,7 +4,7 @@ title: "Privacy-First Local Investigation Architecture"
 summary: "Why ANØMALY operates entirely offline without mandatory cloud accounts."
 collection: news
 section: announcements
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

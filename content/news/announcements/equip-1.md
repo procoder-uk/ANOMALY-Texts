@@ -4,7 +4,7 @@ title: "Multi-Sensor Correlation Analysis"
 summary: "Understanding cross-sensor event verification in complex environments."
 collection: news
 section: announcements
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

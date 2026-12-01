@@ -4,7 +4,7 @@ title: "Residual Haunting Theories"
 summary: "Theoretical models of environmental energy imprints in historical locations."
 collection: knowledgebase
 section: getting-started
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

@@ -4,7 +4,7 @@ title: "Introduction to ANØMALY"
 summary: "Overview of the modular paranormal investigation platform and sensor instruments."
 collection: knowledgebase
 section: getting-started
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

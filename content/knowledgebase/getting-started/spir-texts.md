@@ -4,7 +4,7 @@ title: "Historical & Spiritual References"
 summary: "Respectful reference library across multiple global spiritual and philosophical traditions."
 collection: knowledgebase
 section: getting-started
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---

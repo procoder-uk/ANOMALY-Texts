@@ -4,7 +4,7 @@ title: "ANØMALY v1.0.0 Release"
 summary: "Major platform restructure featuring multi-tool investigations and ANØMALY Link."
 collection: news
 section: announcements
-status: draft
+status: published
 revision: 1
 published_at: "2026-11-30T12:00:00Z"
 ---
