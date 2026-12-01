@@ -129,6 +129,11 @@
     "reading_time": {
       "type": "integer",
       "minimum": 1
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 200
     }
-  }
+  },
+  "additionalProperties": false
 }

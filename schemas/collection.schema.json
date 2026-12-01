@@ -63,5 +63,6 @@
     "show_unread_count": {
       "type": "boolean"
     }
-  }
+  },
+  "additionalProperties": false
 }

@@ -81,5 +81,6 @@
     "custom_icon": {
       "type": "string"
     }
-  }
+  },
+  "additionalProperties": false
 }
