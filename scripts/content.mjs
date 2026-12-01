@@ -16,6 +16,14 @@ const SCHEMAS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 's
 
 const digest = b => crypto.createHash('sha256').update(b).digest('hex');
 const fail = (file, message) => {throw new Error(file + ': ' + message);};
+/** The application reads UTC timestamps only, so offsets and other spellings are converted. */
+function normaliseTimes(item, file) {
+  for (const key of ['published_at', 'expires_at', 'updated_at']) {
+    if (item[key] === undefined) continue;
+    if (Number.isNaN(Date.parse(item[key]))) fail(file, key + ' is not a valid time');
+    if (!/^d{4}-dd-ddTdd:dd:dd(.d{1,9})?Z$/.test(item[key])) item[key] = new Date(item[key]).toISOString();
+  }
+}
 export function safePath(value) {
   if (typeof value !== 'string' || !/^[a-zA-Z0-9_./-]+$/.test(value) || value.split('/').some(x => x === '..' || x === '.') || value.includes('//')) throw new Error('Unsafe path: ' + value);
   return value.replace(/^\//, '');
@@ -86,6 +94,7 @@ export async function generate(root, now = new Date()) {
   for (const kind of ['collection', 'section', 'article', 'manifest']) validators[kind] = ajv.compile(JSON.parse(await fs.readFile(path.join(SCHEMAS, kind + '.schema.json'), 'utf8')));
   const validate = (kind, data, file) => {if (!validators[kind](data)) fail(file, ajv.errorsText(validators[kind].errors));};
   const checkRanges = (item, file) => {
+    normaliseTimes(item, file);
     if (item.published_at && item.expires_at && Date.parse(item.expires_at) <= Date.parse(item.published_at)) fail(file, 'expiry must follow publication');
     if (item.min_app_version && item.max_app_version && item.max_app_version < item.min_app_version) fail(file, 'max_app_version is below min_app_version');
   };

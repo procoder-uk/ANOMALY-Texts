@@ -99,6 +99,12 @@ test('scheduled and expired articles are withheld until due', () => fixture(asyn
   assert.ok(after.includes('tip-1') && !after.includes('ann-1'));
 }));
 
+test('times with offsets are published as UTC', () => fixture(async (root, edit) => {
+  await edit(ANN, t => t.replace('published_at: "2026-11-25T12:00:00Z"', 'published_at: "2026-11-25T13:00:00+01:00"'));
+  const {manifest} = await generate(root);
+  assert.equal(manifest.articles.find(a => a.id === 'ann-1').published_at, '2026-11-25T12:00:00.000Z');
+}));
+
 test('reject an empty publication', () => assert.rejects(generate(repository, new Date('2000-01-01T00:00:00Z')), /empty revision/));
 test('reject expiry before publication', () => rejects(ANN, meta('expires_at: "2000-01-01T00:00:00Z"'), /expiry/));
 test('reject unknown properties', () => rejects(ANN, meta('pined: true'), /additional properties/));
