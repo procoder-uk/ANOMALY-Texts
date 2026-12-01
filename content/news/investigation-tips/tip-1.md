@@ -3,10 +3,11 @@ id: tip-1
 title: "Baseline Calibration Best Practices"
 summary: "How to establish reliable environmental sensor noise floors before starting investigations."
 collection: news
-section: announcements
+section: investigation-tips
 status: published
-revision: 1
-published_at: "2026-11-30T12:00:00Z"
+revision: 2
+published_at: "2026-11-29T12:00:00Z"
+source: "Field Operations"
 ---
 
 # Baseline Calibration Best Practices

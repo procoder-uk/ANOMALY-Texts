@@ -3,11 +3,60 @@
   "sections": [
     {
       "id": "getting-started",
-      "title": "Getting Started",
       "collection": "knowledgebase",
+      "title": "Getting Started",
+      "order": 10,
       "layout": "cards"
     },
-    {"id":"measurement-guides","title":"Measurement Guides","collection":"knowledgebase","layout":"cards","order":20},
-    {"id":"reading-charts","parent":"measurement-guides","title":"Reading Charts","collection":"knowledgebase","layout":"list","order":21}
+    {
+      "id": "encyclopedia",
+      "collection": "knowledgebase",
+      "title": "Paranormal Encyclopedia",
+      "order": 20,
+      "layout": "cards"
+    },
+    {
+      "id": "techniques",
+      "collection": "knowledgebase",
+      "title": "Investigation Techniques",
+      "order": 30,
+      "layout": "cards"
+    },
+    {
+      "id": "equipment",
+      "collection": "knowledgebase",
+      "title": "Equipment & Sensors",
+      "order": 40,
+      "layout": "cards"
+    },
+    {
+      "id": "spiritual-texts",
+      "collection": "knowledgebase",
+      "title": "Religious & Spiritual Texts",
+      "order": 50,
+      "layout": "cards"
+    },
+    {
+      "id": "instrument-guides",
+      "collection": "knowledgebase",
+      "title": "Instrument Guides",
+      "order": 60,
+      "layout": "cards"
+    },
+    {
+      "id": "measurement-guides",
+      "collection": "knowledgebase",
+      "title": "Measurement Guides",
+      "order": 70,
+      "layout": "cards"
+    },
+    {
+      "id": "reading-charts",
+      "collection": "knowledgebase",
+      "title": "Reading Charts",
+      "order": 10,
+      "layout": "list",
+      "parent": "measurement-guides"
+    }
   ]
 }

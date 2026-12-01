@@ -3,10 +3,13 @@ id: release-1.0.0
 title: "ANØMALY v1.0.0 Release"
 summary: "Major platform restructure featuring multi-tool investigations and ANØMALY Link."
 collection: news
-section: announcements
+section: latest-release
 status: published
-revision: 1
+revision: 2
 published_at: "2026-11-30T12:00:00Z"
+source: "ANØMALY Core Team"
+pinned: true
+featured: true
 ---
 
 # ANØMALY v1.0.0 Release
@@ -39,3 +42,5 @@ Version 1.0.0, build 37 — 30 November 2026. These notes preserve the release i
 > [!IMPORTANT]
 > Sensor anomalies describe measured environmental fluctuations and do not establish paranormal activity.
 
+> [!IMPORTANT]
+> Correction: ANØMALY Link is not yet functional. The current application does not connect to or exchange data with other devices.

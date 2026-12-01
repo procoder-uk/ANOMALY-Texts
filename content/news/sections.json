@@ -2,10 +2,60 @@
   "schema_version": 1,
   "sections": [
     {
-      "id": "announcements",
-      "title": "Announcements",
+      "id": "latest-release",
       "collection": "news",
-      "layout": "cards"
+      "title": "Latest Release",
+      "order": 10,
+      "layout": "timeline",
+      "show_when_empty": true
+    },
+    {
+      "id": "paranormal-news",
+      "collection": "news",
+      "title": "Paranormal News",
+      "order": 20,
+      "layout": "timeline",
+      "show_when_empty": true
+    },
+    {
+      "id": "coming-soon",
+      "collection": "news",
+      "title": "Coming Soon",
+      "order": 30,
+      "layout": "timeline",
+      "show_when_empty": true
+    },
+    {
+      "id": "equipment-news",
+      "collection": "news",
+      "title": "Equipment News",
+      "order": 40,
+      "layout": "timeline",
+      "show_when_empty": true
+    },
+    {
+      "id": "investigation-tips",
+      "collection": "news",
+      "title": "Investigation Tips",
+      "order": 50,
+      "layout": "timeline",
+      "show_when_empty": true
+    },
+    {
+      "id": "announcements",
+      "collection": "news",
+      "title": "Announcements",
+      "order": 60,
+      "layout": "timeline",
+      "show_when_empty": true
+    },
+    {
+      "id": "release-history",
+      "collection": "news",
+      "title": "Release History",
+      "order": 70,
+      "layout": "timeline",
+      "show_when_empty": true
     }
   ]
 }

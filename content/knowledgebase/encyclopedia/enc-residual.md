@@ -3,10 +3,12 @@ id: enc-residual
 title: "Residual Haunting Theories"
 summary: "Theoretical models of environmental energy imprints in historical locations."
 collection: knowledgebase
-section: getting-started
+section: encyclopedia
 status: published
-revision: 1
+revision: 2
 published_at: "2026-11-30T12:00:00Z"
+source: "Paranormal Encyclopedia"
+order: 10
 ---
 
 # Residual Haunting Theories

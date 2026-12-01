@@ -5,8 +5,10 @@ summary: "Overview of the modular paranormal investigation platform and sensor i
 collection: knowledgebase
 section: getting-started
 status: published
-revision: 1
+revision: 2
 published_at: "2026-11-30T12:00:00Z"
+source: "ANØMALY Documentation v1.0"
+order: 10
 ---
 
 # Introduction to ANØMALY
